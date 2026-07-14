@@ -16,6 +16,7 @@ export default function CookieBanner() {
 
   function accept() {
     localStorage.setItem(STORAGE_KEY, 'accepted')
+    ;(window as unknown as { loadClarity?: () => void }).loadClarity?.()
     setVisible(false)
   }
 

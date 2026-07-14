@@ -33,10 +33,17 @@ export default function Privacy() {
         needed to provide those services or when required by law.
       </p>
 
-      <h2>Cookies</h2>
+      <h2>Cookies &amp; Analytics</h2>
       <p>
         The Site may use basic cookies or similar technologies needed for it to function and to understand
         general usage. You can control cookies through your browser settings.
+      </p>
+      <p>
+        If you accept cookies on this Site, we also use Microsoft Clarity to understand how visitors use
+        the Site (such as which areas are viewed or clicked) through heatmaps and session replays. This
+        helps us improve the Site. Clarity does not run unless you accept cookies, and the information it
+        captures is not used to identify you. Learn more in the{' '}
+        <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.
       </p>
 
       <h2>Your Choices</h2>
