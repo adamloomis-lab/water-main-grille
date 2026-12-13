@@ -3,13 +3,27 @@ import { Link } from 'wouter'
 
 const STORAGE_KEY = 'cookie-consent'
 
+// Small notice tucked in the bottom-right corner (above the action bar on
+// phones) so it never sits on top of the page's first screen of content.
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
 
+  // Shown on the visitor's first scroll, tap or key press (or after 8s), so the
+  // notice never competes with the page's own first paint.
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY)) return
-    const timer = setTimeout(() => setVisible(true), 700)
-    return () => clearTimeout(timer)
+    const events = ['scroll', 'pointerdown', 'keydown'] as const
+    const show = () => {
+      setVisible(true)
+      cleanup()
+    }
+    const timer = setTimeout(show, 8000)
+    const cleanup = () => {
+      clearTimeout(timer)
+      events.forEach((e) => window.removeEventListener(e, show))
+    }
+    events.forEach((e) => window.addEventListener(e, show, { passive: true, once: true }))
+    return cleanup
   }, [])
 
   if (!visible) return null
@@ -25,31 +39,27 @@ export default function CookieBanner() {
     setVisible(false)
   }
 
+  const choice =
+    'min-h-10 px-4 font-display text-[15px] font-extrabold uppercase tracking-[0.08em] transition-colors duration-200'
+
   return (
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-2xl rounded border border-line-dark steel-panel shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-5 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6"
+      className="fixed bottom-[5.25rem] left-3 right-3 z-50 flex items-center gap-3 border border-line bg-paper-2 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.6)] sm:left-auto sm:max-w-[25rem] lg:bottom-4 lg:right-4"
     >
-      <p className="text-body-md text-cream-dim flex-1">
-        This site uses cookies to keep things running smoothly. We never sell your data.{' '}
-        <Link href="/privacy" className="text-brick-light underline underline-offset-2 hover:text-cream transition-colors">
-          Privacy Policy
+      <p className="flex-1 text-[14px] leading-snug text-ink-soft">
+        Okay to use analytics cookies? We never sell your data.{' '}
+        <Link href="/privacy" className="inline-block py-1 text-ink underline underline-offset-2 hover:text-flame">
+          Privacy
         </Link>
       </p>
-
-      <div className="flex shrink-0 items-center gap-3">
-        <button
-          onClick={accept}
-          className="inline-flex items-center justify-center font-body font-semibold uppercase tracking-[0.16em] text-[13px] px-5 py-2.5 rounded transition-all active:scale-[0.98] bg-brick text-on-brick hover:bg-brick-dark shadow-[0_6px_20px_-8px_rgba(176,58,40,0.7)]"
-        >
-          Sounds Good
+      <div className="flex shrink-0 gap-2">
+        <button onClick={accept} className={`${choice} bg-ink text-paper-2 hover:bg-flame`}>
+          Yes
         </button>
-        <button
-          onClick={decline}
-          className="inline-flex items-center justify-center font-body font-semibold uppercase tracking-[0.16em] text-[13px] px-5 py-2.5 rounded transition-all active:scale-[0.98] border border-cream/30 text-cream hover:border-cream/70 hover:bg-cream/8"
-        >
-          No Thanks
+        <button onClick={decline} className={`${choice} border border-ink-faint text-ink hover:border-flame hover:text-flame`}>
+          No
         </button>
       </div>
     </div>

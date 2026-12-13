@@ -1,103 +1,135 @@
 import { Phone } from 'lucide-react'
 import Button from '../components/Button'
-import FactoryBackdrop from '../components/FactoryBackdrop'
+import PageHeader from '../components/PageHeader'
+import CallBand from '../components/CallBand'
 import { company, breakfastMenu, lunchMenu, type MenuGroup } from '../data/site'
 
-function MenuGroupCard({ group }: { readonly group: MenuGroup }) {
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+// One block of the price board: stencil title, then dish, dotted leader, price.
+function BoardGroup({ group }: { readonly group: MenuGroup }) {
   return (
-    <div className="break-inside-avoid rounded-lg border border-line bg-card p-6 md:p-7">
-      <h3 className="inline-block rounded bg-brick px-4 py-2 font-display text-[19px] font-semibold uppercase tracking-[0.04em] text-on-brick">
+    <section id={slug(group.title)} className="break-inside-avoid pb-10" aria-labelledby={`${slug(group.title)}-h`}>
+      <h3
+        id={`${slug(group.title)}-h`}
+        className="border-b-[3px] border-paper-2 pb-2 font-stencil text-[30px] font-black uppercase leading-none md:text-[36px]"
+      >
         {group.title}
       </h3>
-      {group.note && <p className="mt-3 text-[13px] leading-relaxed text-ink-faint">{group.note}</p>}
-      <ul className="mt-4 divide-y divide-line/70">
+      {group.note && <p className="mt-3 text-[15px] leading-relaxed text-paper-3">{group.note}</p>}
+      <ul className="mt-2">
         {group.items.map((it) => (
-          <li key={it.name} className="py-3 first:pt-0">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-[17px] font-medium uppercase tracking-[0.02em] text-ink">
-                {it.name}
-              </span>
+          <li key={it.name} className="border-b border-paper-2/25 py-3.5">
+            <div className="flex items-baseline gap-3">
+              <span className="font-display text-[22px] font-extrabold uppercase leading-tight">{it.name}</span>
               {it.price && (
-                <span className="shrink-0 font-display text-[17px] font-semibold text-brick">{it.price}</span>
+                <>
+                  <span className="leader" />
+                  <span className="shrink-0 font-stencil text-[24px] font-black leading-none text-brick-dark">
+                    {it.price}
+                  </span>
+                </>
               )}
             </div>
-            {it.desc && <p className="mt-1 text-body-md text-ink-soft">{it.desc}</p>}
+            {it.desc && <p className="mt-1 max-w-prose text-[16px] leading-relaxed text-paper-3">{it.desc}</p>}
           </li>
         ))}
       </ul>
-    </div>
+    </section>
+  )
+}
+
+function Board({
+  id,
+  title,
+  when,
+  groups,
+}: {
+  readonly id: string
+  readonly title: string
+  readonly when: string
+  readonly groups: MenuGroup[]
+}) {
+  return (
+    <section id={id} className="container-x py-14 md:py-16" aria-labelledby={`${id}-h`}>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-[6px] border-paper-2 pb-4">
+        <h2 id={`${id}-h`} className="font-display text-[clamp(4rem,13vw,10rem)] font-black leading-[0.8]">
+          {title}
+        </h2>
+        <p className="stencil text-brick-dark">{when}</p>
+      </div>
+      <div className="mt-10 gap-x-14 md:columns-2">
+        {groups.map((g) => (
+          <BoardGroup key={g.title} group={g} />
+        ))}
+      </div>
+    </section>
   )
 }
 
 export default function Menu() {
   return (
     <>
-      {/* ---------- HEADER ---------- */}
-      <section className="steel-panel brick-texture relative overflow-hidden">
-        <FactoryBackdrop src="/images/history/factory-floor-1.webp" />
-        <div className="container-x relative z-10 pt-36 pb-16 text-center">
-          <p className="eyebrow text-brick-light">Dine-In · Carry-Out · Curbside</p>
-          <h1 className="mt-4 font-display text-display-lg-mobile font-bold text-cream md:text-display-lg">
-            The Menu
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-body-lg text-cream-dim">
-            Homemade breakfast served all day, and a lunch lineup where almost everything is just $10.
-            Call <a href={company.phoneHref} className="text-brick-light hover:underline">{company.phone}</a>{' '}
-            for carry-out or curbside pickup.
+      <PageHeader
+        fact="Dine-in · Carry-out · Curbside"
+        title="The menu"
+        backdrop="/images/history/factory-floor-1.webp"
+      >
+        <p>
+          Homemade breakfast served all day, and a lunch board where almost everything is $10. Call{' '}
+          <a href={company.phoneHref} className="inline-block py-0.5 text-ink underline underline-offset-4 hover:text-flame">
+            {company.phone}
+          </a>{' '}
+          for carry-out or curbside pickup.
+        </p>
+      </PageHeader>
+
+      {/* Jump bar: sticks under the nav so either board is one tap away */}
+      <nav
+        aria-label="Menu sections"
+        className="sticky top-[72px] z-30 border-y border-line bg-paper-2 lg:top-20"
+      >
+        <div className="container-x flex items-center gap-8 py-3">
+          <a href="#breakfast" className="strike-link font-display text-[20px] font-extrabold uppercase tracking-[0.08em] text-ink">
+            Breakfast
+          </a>
+          <a href="#lunch" className="strike-link font-display text-[20px] font-extrabold uppercase tracking-[0.08em] text-ink">
+            Lunch
+          </a>
+          <a
+            href={company.phoneHref}
+            className="strike-link ml-auto hidden items-center gap-2 font-display text-[20px] font-extrabold tracking-[0.04em] text-ink sm:inline-flex"
+          >
+            <Phone size={18} className="text-bluetip-light" aria-hidden="true" /> {company.phone}
+          </a>
+        </div>
+      </nav>
+
+      <div className="on-card">
+        <Board id="breakfast" title="Breakfast" when="Served all day" groups={breakfastMenu} />
+        <div className="striker" aria-hidden="true" />
+        <Board id="lunch" title="Lunch" when="11am to 2pm" groups={lunchMenu} />
+        <div className="container-x pb-16 md:pb-24">
+          <p className="max-w-2xl border-t border-paper-2/40 pt-6 text-[15px] leading-relaxed text-paper-3">
+            Prices subject to change.
           </p>
+          <div className="mt-8">
+            <Button href={company.phoneHref} variant="soot">
+              <Phone size={18} aria-hidden="true" /> Call {company.phone}
+            </Button>
+          </div>
         </div>
-      </section>
+      </div>
 
-      {/* ---------- BREAKFAST ---------- */}
-      <section className="bg-paper py-20 md:py-24">
-        <div className="container-x">
-          <div className="mb-12 text-center">
-            <h2 className="font-display text-headline-lg text-ink md:text-[40px]">Breakfast</h2>
-            <p className="mt-2 text-label-lg uppercase tracking-[0.2em] text-brick">Served All Day</p>
-            <span className="brick-rule mx-auto mt-5 block w-[72px]" />
-          </div>
-          <div className="reveal-group columns-1 gap-7 md:columns-2 [&>*]:mb-7">
-            {breakfastMenu.map((g) => (
-              <MenuGroupCard key={g.title} group={g} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- LUNCH ---------- */}
-      <section className="bg-paper-2 py-20 md:py-24">
-        <div className="container-x">
-          <div className="mb-12 text-center">
-            <h2 className="font-display text-headline-lg text-ink md:text-[40px]">Lunch</h2>
-            <p className="mt-2 text-label-lg uppercase tracking-[0.2em] text-brick">11am - 2pm</p>
-            <span className="brick-rule mx-auto mt-5 block w-[72px]" />
-            <p className="mx-auto mt-5 max-w-xl text-body-md text-ink-soft">
-              Subs, wraps, salads, melts &amp; burgers, all $10, with your choice of pub fries, fresh-cut
-              fries, onion rings, cole slaw or cottage cheese.
-            </p>
-          </div>
-          <div className="reveal-group columns-1 gap-7 md:columns-2 [&>*]:mb-7">
-            {lunchMenu.map((g) => (
-              <MenuGroupCard key={g.title} group={g} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- CTA ---------- */}
-      <section className="bg-brick">
-        <div className="container-x flex flex-col items-center justify-between gap-6 py-12 text-center md:flex-row md:text-left">
-          <div>
-            <h2 className="font-display text-headline-md text-on-brick">Ready when you are.</h2>
-            <p className="mt-2 text-body-md text-on-brick/85">
-              Call ahead and we&rsquo;ll have your order hot and waiting. Prices subject to change.
-            </p>
-          </div>
-          <Button href={company.phoneHref} variant="cream">
-            <Phone size={18} /> {company.phone}
-          </Button>
-        </div>
-      </section>
+      <CallBand title="Order ahead.">
+        Tell us what you want and when you&rsquo;ll be here. We&rsquo;ll have it ready at the counter or
+        bring it out to the curb.
+      </CallBand>
     </>
   )
 }

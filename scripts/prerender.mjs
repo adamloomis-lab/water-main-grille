@@ -34,6 +34,9 @@ function headBlock(meta) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(meta.canonical)}" />`,
     `<meta property="og:image" content="${esc(meta.ogImage)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="The brick storefront of The Water Main Grille on Main Street in Wadsworth, Ohio" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
@@ -48,12 +51,17 @@ function headBlock(meta) {
   return tags.join('\n    ')
 }
 
-let count = 0
-for (const route of ALL_ROUTES) {
+function buildPage(route) {
   const meta = getPageMeta(route)
   const appHtml = render(route)
 
-  const page = template
+  return template
+    .replace(
+      /<meta\s+name="robots"[^>]*>/,
+      meta.noindex
+        ? `<meta name="robots" content="noindex, follow" />`
+        : `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    )
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(
       /<meta\s+name="description"[^>]*>/,
@@ -61,12 +69,20 @@ for (const route of ALL_ROUTES) {
     )
     .replace('<!--SEO_HEAD-->', headBlock(meta))
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+}
 
+let count = 0
+for (const route of ALL_ROUTES) {
+  const page = buildPage(route)
   const outPath = route === '/' ? join(DIST, 'index.html') : join(DIST, route, 'index.html')
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, page)
   count++
 }
+
+// Real 404: Netlify serves dist/404.html with a 404 status for any path that has
+// no prerendered file (there is no SPA catch-all rewrite in netlify.toml).
+writeFileSync(join(DIST, '404.html'), buildPage('/page-not-found'))
 
 const today = new Date().toISOString().slice(0, 10)
 const sitemap =
@@ -74,8 +90,7 @@ const sitemap =
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   ALL_ROUTES.map((r) => {
     const loc = `${SITE_URL}${r === '/' ? '/' : `${r}/`}`
-    const priority = r === '/' ? '1.0' : '0.8'
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
   }).join('\n') +
   `\n</urlset>\n`
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap)

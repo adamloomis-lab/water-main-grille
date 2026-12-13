@@ -72,7 +72,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
 
       {/* Panel */}
       <div
-        className={`steel-panel brick-texture relative ml-auto h-full w-full max-w-sm overflow-y-auto text-cream shadow-[0_0_60px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`relative ml-auto h-full w-full max-w-sm bg-paper-2 overflow-y-auto text-cream shadow-[0_0_60px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           shown ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -83,15 +83,13 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-cream transition-colors hover:bg-white/10"
+              className="flex h-11 w-11 items-center justify-center border border-white/20 text-cream transition-colors hover:bg-white/10"
             >
               <X size={24} />
             </button>
           </div>
 
-          <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-brick px-3 py-1.5 text-label-sm uppercase tracking-[0.14em] font-semibold text-on-brick">
-            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 4.7&#9733; · 370 Google reviews
-          </span>
+          <p className="stencil mt-7 text-brick-light">Tuesday to Saturday, 6am to 2pm</p>
 
           <nav className="mt-6 flex flex-col">
             {links.map((l, i) => (
@@ -99,7 +97,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                 key={l.href}
                 href={l.href}
                 onClick={onClose}
-                className={`group flex items-center justify-between border-b border-white/10 py-4 font-display text-headline-md uppercase text-cream/90 transition-transform duration-500 motion-reduce:transition-none hover:text-brick-light ${
+                className={`group flex items-center justify-between border-b border-white/10 py-4 font-display text-[40px] font-extrabold uppercase leading-none text-cream transition-transform duration-500 motion-reduce:transition-none hover:text-flame ${
                   shown ? 'translate-x-0' : 'translate-x-6'
                 }`}
                 style={{ transitionDelay: `${120 + i * 70}ms` }}
@@ -107,7 +105,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                 {l.label}
                 <ArrowRight
                   size={20}
-                  className="text-cream/30 transition-all group-hover:translate-x-1 group-hover:text-brick-light"
+                  className="text-bluetip-light transition-all group-hover:translate-x-1 group-hover:text-flame"
                 />
               </Link>
             ))}
@@ -121,14 +119,14 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           >
             <a
               href={company.phoneHref}
-              className="flex items-center justify-center gap-2 rounded bg-brick px-6 py-4 font-body text-[13px] font-semibold uppercase tracking-[0.16em] text-on-brick"
+              className="btn w-full"
             >
               <Phone size={18} /> Call {company.phone}
             </a>
             <Link
               href="/menu"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 rounded border-2 border-white/70 px-6 py-4 font-body text-[13px] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-cream hover:text-steel"
+              className="btn btn-ghost w-full"
             >
               View Menu
             </Link>

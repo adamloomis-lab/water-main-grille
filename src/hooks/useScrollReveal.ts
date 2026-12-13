@@ -16,11 +16,14 @@ export function useScrollReveal(deps: string) {
       return
     }
 
+    const watched = new Map<Element, Element[]>()
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
+            const targets = watched.get(entry.target) ?? [entry.target]
+            targets.forEach((t) => t.classList.add('is-visible'))
             io.unobserve(entry.target)
           }
         }
@@ -30,12 +33,18 @@ export function useScrollReveal(deps: string) {
 
     // If the page loaded already scrolled (reload mid-page, restored position),
     // anything scrolled past the top is shown immediately; the rest animate in.
+    // A `.wipe` heading is clipped to nothing until revealed, so the observer
+    // can never see it intersect. Watch its parent on its behalf.
     els.forEach((el) => {
       if (el.getBoundingClientRect().bottom < 0) {
         el.classList.add('is-visible')
-      } else {
-        io.observe(el)
+        return
       }
+      const watch = el.classList.contains('wipe') && el.parentElement ? el.parentElement : el
+      const list = watched.get(watch) ?? []
+      list.push(el)
+      watched.set(watch, list)
+      io.observe(watch)
     })
     return () => io.disconnect()
   }, [deps])

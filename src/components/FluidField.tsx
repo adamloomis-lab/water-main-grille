@@ -96,7 +96,7 @@ export function IconCard({ icon: Icon, label, active, onClick }: IconCardProps) 
           : 'border-line bg-paper-2 text-ink hover:border-brick hover:bg-card'
       }`}
     >
-      <Icon size={22} className={active ? 'text-on-brick' : 'text-brick'} strokeWidth={1.75} aria-hidden="true" />
+      <Icon size={22} className={active ? 'text-on-brick' : 'text-brick-light'} strokeWidth={1.75} aria-hidden="true" />
       <span className="font-semibold leading-tight">{label}</span>
     </button>
   )
@@ -120,10 +120,10 @@ export function CrossLinkCard({ icon: Icon, label, href, ariaLabel, LinkComponen
       className="group flex flex-col items-start gap-2 rounded border border-dashed border-brick/45 bg-paper-2 px-3.5 py-3.5 text-left font-body text-body-md text-ink transition-all duration-200 hover:border-solid hover:border-brick hover:bg-card active:scale-[0.98]"
     >
       <span className="flex w-full items-center justify-between">
-        <Icon size={22} className="text-brick" strokeWidth={1.75} aria-hidden="true" />
+        <Icon size={22} className="text-brick-light" strokeWidth={1.75} aria-hidden="true" />
         <ArrowUpRight
           size={16}
-          className="text-ink-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brick"
+          className="text-ink-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brick-light"
           aria-hidden="true"
         />
       </span>
@@ -165,14 +165,7 @@ export function SuccessCheck() {
 // Sheened brick submit button. Children are the inner label/icon content.
 export function SheenSubmit({ children }: { children: React.ReactNode }) {
   return (
-    <button
-      type="submit"
-      className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded bg-brick px-9 py-5 font-body text-[13px] font-semibold uppercase tracking-[0.16em] text-on-brick transition-colors duration-300 hover:bg-brick-dark active:scale-[0.99]"
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25 blur-md group-hover:[animation:wmg-sheen_0.9s_ease]"
-      />
+    <button type="submit" className="btn w-full">
       {children}
     </button>
   )

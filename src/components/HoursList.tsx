@@ -50,13 +50,13 @@ export default function HoursList({
           >
             <span
               className={`flex min-w-0 items-center gap-2 ${
-                isToday ? 'font-semibold text-brick' : dayColor
+                isToday ? 'font-semibold text-brick-light' : dayColor
               }`}
             >
-              {isToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brick" aria-hidden="true" />}
+              {isToday && <span className="h-1.5 w-1.5 shrink-0 rounded bg-brick" aria-hidden="true" />}
               {short ? h.short : h.day}
               {isToday && !short && (
-                <span className="rounded-full bg-brick/18 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brick">
+                <span className="rounded bg-brick/18 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brick-light">
                   Today
                 </span>
               )}

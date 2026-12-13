@@ -16,7 +16,7 @@ import {
 import { company } from '../data/site'
 import { faqs } from '../lib/seo'
 import HoursList from '../components/HoursList'
-import FactoryBackdrop from '../components/FactoryBackdrop'
+import PageHeader from '../components/PageHeader'
 import { FloatField, IconCard, CrossLinkCard, SuccessCheck, SheenSubmit } from '../components/FluidField'
 
 const encode = (data: Record<string, string>) =>
@@ -75,20 +75,12 @@ export default function Contact() {
 
   return (
     <>
-      {/* ---------- HEADER ---------- */}
-      <section className="steel-panel brick-texture relative overflow-hidden">
-        <FactoryBackdrop src="/images/history/factory-floor-2.webp" />
-        <div className="container-x relative z-10 pt-36 pb-16 text-center">
-          <p className="eyebrow text-brick-light">Right on Main Street</p>
-          <h1 className="mt-4 font-display text-display-lg-mobile font-bold text-cream md:text-display-lg">
-            Visit &amp; Contact
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-body-lg text-cream-dim">
-            Find us in Wadsworth&rsquo;s historic south end. Stop in for breakfast or lunch, call ahead for
-            carry-out, or send us a note and we&rsquo;ll get right back to you.
-          </p>
-        </div>
-      </section>
+      <PageHeader fact="339 Main St · Wadsworth, Ohio" title={<>Visit &amp; contact</>} backdrop="/images/history/factory-floor-2.webp">
+        <p>
+          Find us in Wadsworth&rsquo;s historic south end. Stop in for breakfast or lunch, call ahead for
+          carry-out, or send us a note and we&rsquo;ll get right back to you.
+        </p>
+      </PageHeader>
 
       {/* ---------- DETAILS + FORM ---------- */}
       <section className="bg-paper py-24 md:py-28">
@@ -101,19 +93,19 @@ export default function Contact() {
 
             <ul className="mt-8 space-y-5 text-body-md">
               <li className="flex items-start gap-4">
-                <MapPin size={20} className="mt-0.5 shrink-0 text-brick" />
-                <a href={company.mapsDir} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-brick">
+                <MapPin size={20} className="mt-0.5 shrink-0 text-brick-light" />
+                <a href={company.mapsDir} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-brick-light">
                   {company.addressOneLine}
                 </a>
               </li>
               <li className="flex items-start gap-4">
-                <Phone size={20} className="mt-0.5 shrink-0 text-brick" />
-                <a href={company.phoneHref} className="text-ink-soft hover:text-brick">
+                <Phone size={20} className="mt-0.5 shrink-0 text-brick-light" />
+                <a href={company.phoneHref} className="text-ink-soft hover:text-brick-light">
                   {company.phone}
                 </a>
               </li>
               <li className="flex items-start gap-4">
-                <Car size={20} className="mt-0.5 shrink-0 text-brick" />
+                <Car size={20} className="mt-0.5 shrink-0 text-brick-light" />
                 <span className="text-ink-soft">{company.parking}</span>
               </li>
             </ul>
@@ -122,15 +114,15 @@ export default function Contact() {
               href={company.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex h-11 w-11 items-center justify-center rounded border border-line text-ink-soft transition-colors hover:border-brick hover:text-brick"
+              className="mt-8 inline-flex h-11 w-11 items-center justify-center rounded border border-line text-ink-soft transition-colors hover:border-brick hover:text-brick-light"
               aria-label="The Water Main Grille on Facebook"
             >
               <Facebook size={18} />
             </a>
 
-            <div className="mt-10 rounded-lg border border-line bg-card p-7">
+            <div className="mt-10 rounded border border-line bg-card p-7">
               <div className="flex items-center gap-3">
-                <Clock size={20} className="text-brick" />
+                <Clock size={20} className="text-brick-light" />
                 <h3 className="font-display text-headline-sm text-ink">Hours</h3>
               </div>
               <HoursList className="mt-4 -mx-2" />
@@ -142,13 +134,13 @@ export default function Contact() {
 
           {/* Form */}
           <div className="reveal">
-            <div ref={formCardRef} className="scroll-mt-28 rounded-lg border border-line bg-card p-8 md:p-10">
+            <div ref={formCardRef} className="scroll-mt-28 rounded border border-line bg-card p-8 md:p-10">
               <p className="eyebrow">Send a Message</p>
               <h2 className="mt-4 font-display text-headline-md text-ink">Get in Touch</h2>
 
               {sent ? (
                 <div
-                  className="mt-8 flex flex-col items-center gap-4 rounded-lg border border-brick/40 bg-brick/5 px-6 py-12 text-center"
+                  className="mt-8 flex flex-col items-center gap-4 rounded border border-brick/40 bg-brick/5 px-6 py-12 text-center"
                   style={{ animation: 'wmg-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}
                 >
                   <SuccessCheck />
@@ -159,7 +151,7 @@ export default function Contact() {
                     {firstName ? `${firstName}, your` : 'Your'} request is on its way to The Water Main
                     Grille. We&rsquo;ll get back to you as soon as we can. For a faster reply, give us a
                     call at{' '}
-                    <a href={company.phoneHref} className="font-semibold text-brick hover:text-brick-light">
+                    <a href={company.phoneHref} className="font-semibold text-brick-light hover:text-brick-light">
                       {company.phone}
                     </a>
                     .

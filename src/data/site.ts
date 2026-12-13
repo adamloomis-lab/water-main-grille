@@ -7,9 +7,10 @@ export const company = {
   tagline: "Wadsworth's Breakfast & Lunch Spot",
   // One-liner used in hero / meta.
   shortBlurb:
-    "A family-run breakfast & lunch spot in the historic south end of Wadsworth, Ohio, homemade food, generous portions, honest prices, and a side of small-town charm.",
+    "A family-run breakfast and lunch spot in the historic south end of Wadsworth, Ohio. Homemade food, generous portions, honest prices.",
   phone: '(330) 331-7757',
   phoneHref: 'tel:+13303317757',
+  phoneIntl: '+1-330-331-7757',
   address: {
     street: '339 Main St',
     city: 'Wadsworth',
@@ -22,8 +23,14 @@ export const company = {
     'https://www.google.com/maps/dir/?api=1&destination=The+Water+Main+Grille+339+Main+St+Wadsworth+OH+44281',
   mapsEmbed:
     'https://www.google.com/maps?q=339+Main+St+Wadsworth+OH+44281&output=embed',
+  // Google Maps search link for the listing (no stable place ID on file yet).
+  mapsPlace:
+    'https://www.google.com/maps/search/?api=1&query=The+Water+Main+Grille+339+Main+St+Wadsworth+OH+44281',
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=100057576364123',
+    yelp: 'https://www.yelp.com/biz/water-main-grille-wadsworth',
+    tripadvisor:
+      'https://www.tripadvisor.com/Restaurant_Review-g51089-d23266547-Reviews-Water_Main_Grille-Wadsworth_Ohio.html',
   },
   parking:
     "There's plenty of parking on Main Street, Water Street, or in the lot across from the Junk Store.",

@@ -5,13 +5,14 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Prerendered per-route HTML is served directly (Netlify serves existing files
-# before applying this fallback). The fallback only catches client-side routes
-# that have no prerendered file.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Every route is prerendered to its own HTML file, so there is no SPA catch-all.
+# Unknown paths fall through to dist/404.html, which Netlify serves with a real
+# 404 status (a catch-all rewrite to index.html returned 200 for every typo).
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/*"

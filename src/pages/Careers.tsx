@@ -12,7 +12,7 @@ import {
   CircleHelp,
 } from 'lucide-react'
 import { company } from '../data/site'
-import FactoryBackdrop from '../components/FactoryBackdrop'
+import PageHeader from '../components/PageHeader'
 import { FloatField, IconCard, SuccessCheck, SheenSubmit } from '../components/FluidField'
 
 const perks = [
@@ -76,20 +76,12 @@ export default function Careers() {
 
   return (
     <>
-      {/* ---------- HERO ---------- */}
-      <section className="steel-panel brick-texture relative overflow-hidden">
-        <FactoryBackdrop src="/images/history/factory-floor-2.webp" />
-        <div className="container-x relative z-10 pt-36 pb-16 text-center">
-          <p className="eyebrow text-brick-light">Now Hiring on Main Street</p>
-          <h1 className="mt-4 font-display text-display-lg-mobile font-bold text-cream md:text-display-lg">
-            Join the crew.
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-body-lg text-cream-dim">
-            We&rsquo;re always looking for friendly, hard-working people to help us serve Wadsworth its
-            favorite breakfast and lunch. Fill out the quick application below and we&rsquo;ll be in touch.
-          </p>
-        </div>
-      </section>
+      <PageHeader fact="Now hiring on Main Street" title="Join the crew." backdrop="/images/history/factory-floor-2.webp">
+        <p>
+          We&rsquo;re always looking for friendly, hard-working people to help us serve Wadsworth its
+          favorite breakfast and lunch. Fill out the quick application below and we&rsquo;ll be in touch.
+        </p>
+      </PageHeader>
 
       {/* ---------- WHY WORK HERE ---------- */}
       <section className="bg-paper py-20 md:py-24">
@@ -97,10 +89,10 @@ export default function Careers() {
           <div className="reveal-group grid gap-10 sm:grid-cols-3">
             {perks.map((p) => (
               <div key={p.title}>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brick/12 text-brick">
+                <span className="inline-flex h-12 w-12 items-center justify-center bg-paper-3 text-flame">
                   <p.icon size={22} />
                 </span>
-                <h3 className="mt-5 font-display text-headline-sm text-ink">{p.title}</h3>
+                <h2 className="mt-5 font-display text-headline-sm text-ink">{p.title}</h2>
                 <p className="mt-2 text-body-md text-ink-soft">{p.blurb}</p>
               </div>
             ))}
@@ -111,13 +103,13 @@ export default function Careers() {
       {/* ---------- APPLICATION ---------- */}
       <section className="bg-paper-2 py-20 md:py-24">
         <div className="container-x max-w-2xl">
-          <div ref={formCardRef} className="scroll-mt-28 rounded-lg border border-line bg-card p-8 md:p-10">
+          <div ref={formCardRef} className="scroll-mt-28 rounded border border-line bg-card p-8 md:p-10">
             <p className="eyebrow">Apply Online</p>
             <h2 className="mt-4 font-display text-headline-md text-ink">Tell us about yourself</h2>
 
             {sent ? (
               <div
-                className="mt-8 flex flex-col items-center gap-4 rounded-lg border border-brick/40 bg-brick/5 px-6 py-12 text-center"
+                className="mt-8 flex flex-col items-center gap-4 rounded border border-brick/40 bg-brick/5 px-6 py-12 text-center"
                 style={{ animation: 'wmg-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}
               >
                 <SuccessCheck />
@@ -128,7 +120,7 @@ export default function Careers() {
                   {firstName ? `${firstName}, we` : 'We'}&rsquo;ve got your application and we&rsquo;ll
                   review it soon. If it looks like a fit, we&rsquo;ll reach out to set up a time to chat.
                   Questions? Call us at{' '}
-                  <a href={company.phoneHref} className="font-semibold text-brick hover:text-brick-light">
+                  <a href={company.phoneHref} className="font-semibold text-brick-light hover:text-brick-light">
                     {company.phone}
                   </a>
                   .
@@ -194,7 +186,7 @@ export default function Careers() {
                           onClick={() =>
                             setForm((prev) => ({ ...prev, availability: active ? '' : o.value }))
                           }
-                          className={`rounded-full border px-5 py-2.5 font-body text-body-md font-semibold transition-all duration-200 active:scale-[0.98] ${
+                          className={`rounded border px-5 py-2.5 font-body text-body-md font-semibold transition-all duration-200 active:scale-[0.98] ${
                             active
                               ? 'border-brick bg-brick text-on-brick shadow-[0_10px_24px_-12px_rgba(176,58,40,0.7)]'
                               : 'border-line bg-paper-2 text-ink hover:border-brick hover:bg-card'
@@ -218,10 +210,10 @@ export default function Careers() {
                   rows={4}
                 />
                 <div>
-                  <label className="mb-2 block text-[13px] uppercase tracking-[0.14em] text-ink-faint">
+                  <label htmlFor="resume-file" className="mb-2 block text-[13px] uppercase tracking-[0.14em] text-ink-faint">
                     Resume (optional, PDF or Word)
                   </label>
-                  <input className={fileField} type="file" name="resume" accept=".pdf,.doc,.docx" />
+                  <input id="resume-file" className={fileField} type="file" name="resume" accept=".pdf,.doc,.docx" />
                 </div>
                 {error && (
                   <p className="text-body-md text-error">

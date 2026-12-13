@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'wouter'
-import { Menu, X, Phone } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import MobileMenu from './MobileMenu'
 import { company } from '../data/site'
 import { useScrolled } from '../hooks/useScrolled'
 
 const links = [
-  { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu' },
   { label: 'Catering', href: '/catering' },
   { label: 'Our Story', href: '/history' },
@@ -18,58 +17,49 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [location] = useLocation()
-  const scrolled = useScrolled(40)
-
-  // Solid parchment bar once scrolled (or menu open); translucent over the hero.
+  const scrolled = useScrolled(24)
   const solid = scrolled || open
-
-  const linkBase = 'font-body text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors'
-  const linkColor = solid ? 'text-ink-soft hover:text-brick' : 'text-cream hover:text-cream/70'
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
-        solid
-          ? 'border-b border-line bg-paper/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-gradient-to-b from-black/55 to-transparent'
+      className={`fixed top-0 z-50 w-full border-b transition-[background-color,border-color] duration-300 ${
+        solid ? 'border-line bg-paper-2' : 'border-transparent bg-gradient-to-b from-paper-2/90 to-transparent'
       }`}
     >
-      <nav className="container-x flex h-20 items-center justify-between">
-        <Logo onDark={!solid} className="h-12 sm:h-14" />
+      <nav aria-label="Main" className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20">
+        <Logo className="h-12 lg:h-14" />
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {links.map((l) => {
-            const active = l.href === location
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`${linkBase} ${active ? 'text-brick' : linkColor}`}
-              >
-                {l.label}
-              </Link>
-            )
-          })}
+        <div className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={l.href === location ? 'page' : undefined}
+              className="strike-link font-display text-[18px] font-bold uppercase tracking-[0.1em] text-ink"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="hidden items-center gap-6 lg:flex">
           <a
             href={company.phoneHref}
-            className={`inline-flex items-center gap-2 ${linkBase} ${
-              solid ? 'text-ink hover:text-brick' : 'text-cream hover:text-cream/70'
-            }`}
+            className="strike-link font-display text-[20px] font-extrabold tracking-[0.04em] text-ink"
           >
-            <Phone size={15} className="text-brick" /> {company.phone}
+            {company.phone}
           </a>
-          <Link
-            href="/menu"
-            className="inline-flex items-center rounded bg-brick px-6 py-3 font-body text-[12px] font-semibold uppercase tracking-[0.16em] text-on-brick transition-colors hover:bg-brick-dark"
-          >
-            View Menu
-          </Link>
+          {location !== '/menu' && (
+            <Link href="/menu" className="btn btn-sm">
+              See the menu
+            </Link>
+          )}
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={solid ? 'text-ink lg:hidden' : 'text-cream lg:hidden'}
+          className="flex h-11 w-11 items-center justify-center text-ink lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >

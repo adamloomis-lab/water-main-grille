@@ -4,7 +4,6 @@ import Seo from './components/Seo'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import MobileActionBar from './components/MobileActionBar'
-import StickyMenu from './components/StickyMenu'
 import CookieBanner from './components/CookieBanner'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { useParallax } from './hooks/useParallax'
@@ -32,9 +31,11 @@ function Shell() {
   return (
     <>
       <Seo path={location} />
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg focus:text-gray-900">Skip to content</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:z-[80] focus:bg-ink focus:px-4 focus:py-3 focus:font-display focus:text-[17px] focus:font-extrabold focus:uppercase focus:tracking-[0.08em] focus:text-paper-2">Skip to content</a>
       <Navbar />
-      <main id="main-content">
+      {/* A struck line crosses the top edge on every page change */}
+      <div key={`bar-${location}`} className="strike-bar" aria-hidden="true" />
+      <main id="main-content" key={location} className="page-enter">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/menu" component={Menu} />
@@ -49,9 +50,8 @@ function Shell() {
         </Switch>
       </main>
       <Footer />
-      <div className="h-16 lg:hidden" aria-hidden="true" />
+      <div className="h-14 lg:hidden" aria-hidden="true" />
       <MobileActionBar />
-      <StickyMenu />
       <CookieBanner />
     </>
   )

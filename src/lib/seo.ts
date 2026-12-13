@@ -1,18 +1,17 @@
 import {
   company,
   openingHours,
-  reviews,
-  ratingSummary,
   breakfastMenu,
   lunchMenu,
   type MenuGroup,
 } from '../data/site'
 
-// Production target domain. Canonicals, sitemap, OG and schema all point here so
-// SEO value lands on the live host the moment DNS flips from the old Duda site.
-export const SITE_URL = 'https://www.watermainwadsworth.com'
+// Production host. Netlify 301s www to the bare domain, so canonicals, sitemap,
+// OG and schema all use the bare domain (a canonical must never point at a redirect).
+export const SITE_URL = 'https://watermainwadsworth.com'
 
-const OG_IMAGE = '/images/storefront-wide.webp'
+// 1200x630 JPG: the format every share scraper accepts.
+const OG_IMAGE = '/og.jpg'
 
 export const abs = (path: string) => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 
@@ -29,25 +28,6 @@ function openingHoursSpec() {
   }))
 }
 
-function aggregateRating() {
-  return {
-    '@type': 'AggregateRating',
-    ratingValue: ratingSummary.value,
-    reviewCount: String(ratingSummary.count),
-    bestRating: '5',
-    worstRating: '1',
-  }
-}
-
-function reviewNodes() {
-  return reviews.map((r) => ({
-    '@type': 'Review',
-    reviewBody: r.quote,
-    author: { '@type': 'Person', name: r.name },
-    reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-  }))
-}
-
 export function restaurantSchema() {
   const a = company.address
   return {
@@ -56,15 +36,16 @@ export function restaurantSchema() {
     '@id': `${SITE_URL}/#restaurant`,
     name: company.name,
     url: SITE_URL,
-    image: abs(OG_IMAGE),
+    image: [abs(OG_IMAGE), abs('/images/storefront-wide.webp')],
     logo: abs('/images/logo-dark.webp'),
-    telephone: company.phone,
+    telephone: company.phoneIntl,
     priceRange: '$',
     servesCuisine: ['Breakfast', 'Brunch', 'American', 'Lunch'],
     description: company.shortBlurb,
     slogan: company.tagline,
     hasMenu: pageUrl('/menu'),
-    acceptsReservations: 'False',
+    acceptsReservations: false,
+    hasMap: company.mapsPlace,
     address: {
       '@type': 'PostalAddress',
       streetAddress: a.street,
@@ -83,9 +64,9 @@ export function restaurantSchema() {
       { '@type': 'AdministrativeArea', name: 'Medina County, OH' },
     ],
     openingHoursSpecification: openingHoursSpec(),
-    aggregateRating: aggregateRating(),
-    review: reviewNodes(),
-    sameAs: [company.social.facebook],
+    // No aggregateRating / review here on purpose: Google treats ratings a
+    // business marks up about itself as self-serving and ignores them.
+    sameAs: [company.social.facebook, company.social.yelp, company.social.tripadvisor],
   }
 }
 
@@ -200,6 +181,7 @@ export type PageMeta = {
   canonical: string
   ogImage: string
   jsonLd: object[]
+  noindex?: boolean
 }
 
 export function getPageMeta(rawPath: string): PageMeta {
@@ -210,18 +192,18 @@ export function getPageMeta(rawPath: string): PageMeta {
     case '/':
       return {
         title: "The Water Main Grille | Wadsworth's Breakfast & Lunch Spot",
-        description: `${company.shortBlurb} Open Tue-Sat 6am-2pm. Call ${company.phone}.`,
+        description: `Family-run breakfast and lunch at 339 Main St in Wadsworth, Ohio. Homemade gravy, fresh hash, $10 lunch plates. Open Tue-Sat 6am-2pm. ${company.phone}.`,
         canonical: pageUrl('/'),
         ogImage,
-        jsonLd: [restaurantSchema(), websiteSchema(), faqSchema()],
+        jsonLd: [restaurantSchema(), websiteSchema()],
       }
     case '/menu':
       return {
         title: 'Menu | The Water Main Grille, Breakfast & Lunch in Wadsworth, OH',
         description:
-          'Homemade breakfast served all day, "Perfect Matches" combos, fresh hash, cakes & french toast, plus lunch subs, melts, burgers, gyros & salads. Most lunch plates just $10.',
+          'Breakfast all day, Perfect Matches combos, fresh hash, plus lunch subs, melts, burgers, gyros and salads. Most lunch plates are $10.',
         canonical: pageUrl('/menu'),
-        ogImage: abs('/images/bbq-burger.webp'),
+        ogImage,
         jsonLd: [
           restaurantSchema(),
           menuSchema(),
@@ -235,9 +217,9 @@ export function getPageMeta(rawPath: string): PageMeta {
       return {
         title: 'Catering | The Water Main Grille, Wadsworth, OH',
         description:
-          'Let us cater your next event. Weddings, corporate events, private parties and school functions, fresh, homemade and tailored to you. Call (330) 331-7757 to book.',
+          'Catering for weddings, corporate events, private parties and school functions in Medina County. Fresh and homemade. Call (330) 331-7757.',
         canonical: pageUrl('/catering'),
-        ogImage: abs('/images/bbq-chicken-plate.webp'),
+        ogImage,
         jsonLd: [
           restaurantSchema(),
           {
@@ -258,7 +240,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       return {
         title: 'Our Story | Blue Tip Heritage in Wadsworth’s South End',
         description:
-          'The Water Main Grille sits in the historic south end of Wadsworth, home of the Ohio Match Company and the famous Ohio Blue Tip, once the largest match factory in the world. The heritage behind the grill.',
+          'The Water Main Grille sits in Wadsworth’s south end, home of the Ohio Match Company and the Ohio Blue Tip. The heritage behind the grill.',
         canonical: pageUrl('/history'),
         ogImage,
         jsonLd: [
@@ -279,7 +261,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       return {
         title: 'Careers | Now Hiring at The Water Main Grille, Wadsworth OH',
         description:
-          'Join the crew at The Water Main Grille. We’re hiring friendly, hard-working people for our Wadsworth breakfast & lunch spot. Daytime hours, family atmosphere. Apply online.',
+          'Now hiring at The Water Main Grille, Wadsworth’s breakfast and lunch spot. Daytime hours, family atmosphere. Apply online.',
         canonical: pageUrl('/careers'),
         ogImage,
         jsonLd: [
@@ -295,7 +277,7 @@ export function getPageMeta(rawPath: string): PageMeta {
         title: 'Contact & Hours | The Water Main Grille, Wadsworth OH',
         description: `Visit The Water Main Grille at ${company.addressOneLine}. Hours, directions, parking, carry-out and contact details. Call ${company.phone}.`,
         canonical: pageUrl('/contact'),
-        ogImage: abs('/images/storefront.webp'),
+        ogImage,
         jsonLd: [
           restaurantSchema(),
           faqSchema(),
@@ -344,7 +326,8 @@ export function getPageMeta(rawPath: string): PageMeta {
           "Sorry, we couldn't find that page. The Water Main Grille is Wadsworth's family-run breakfast & lunch spot on Main Street.",
         canonical: pageUrl(path),
         ogImage,
-        jsonLd: [restaurantSchema()],
+        jsonLd: [],
+        noindex: true,
       }
   }
 }

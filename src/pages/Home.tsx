@@ -1,332 +1,293 @@
-import { Phone, Clock, ArrowRight, Star, Flame, MapPin, Users, ChefHat, Newspaper } from 'lucide-react'
+import { Link } from 'wouter'
+import { Phone } from 'lucide-react'
 import Button from '../components/Button'
-import Logo from '../components/Logo'
-import SectionHeading from '../components/SectionHeading'
-import MatchDivider from '../components/MatchDivider'
-import { company, featurePillars, reviews, ratingSummary, gallery, historyTimeline } from '../data/site'
+import Match from '../components/Match'
+import ShiftRail from '../components/ShiftRail'
+import CallBand from '../components/CallBand'
+import ProductionLine from '../components/ProductionLine'
+import {
+  company,
+  featurePillars,
+  reviews,
+  ratingSummary,
+  gallery,
+  breakfastMenu,
+  lunchMenu,
+} from '../data/site'
 
-// Icons paired to featurePillars (We're Local / Community Focused / Quality).
-const pillarIcons = [MapPin, Users, ChefHat]
+const perfectMatches = breakfastMenu[0]
+const lunchBoard = lunchMenu.filter((g) => g.note?.startsWith('All $10'))
 
-const signatures = [
-  {
-    name: '½ lb Montana Burger',
-    desc: 'A half pound of beef with BBQ sauce, bacon, an onion ring and cheddar. Comes with hand-cut fries, onion rings or slaw.',
-    img: '/images/bbq-burger.webp',
-  },
-  {
-    name: 'Cakes & French Toast',
-    desc: 'Fluffy cakes or thick-cut french toast. Add banana walnut, homemade cinnamon apple, chocolate chips or blueberries.',
-    img: '/images/french-toast.webp',
-  },
-  {
-    name: 'Toasted Subs & Melts',
-    desc: 'Philly cheese steaks, the Hot New Yorker, patty melts and more. Almost everything on the lunch board is just $10 with a side.',
-    img: '/images/italian-melt.webp',
-  },
-]
+const sm = (src: string) => src.replace('.webp', '-sm.webp')
 
 export default function Home() {
+  const [lead, ...rest] = reviews.slice(0, 6)
+
   return (
     <>
-      {/* ---------- HERO ---------- */}
-      <section id="hero" className="relative flex min-h-[92vh] items-center overflow-hidden">
-        <img
-          src="/images/storefront-wide.webp"
-          alt="The brick storefront of The Water Main Grille on Main Street in Wadsworth, Ohio"
-          fetchPriority="high"
-          className="kenburns absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="smoke-overlay absolute inset-0" />
-        <div className="container-x relative z-10 pt-28 pb-16">
-          <div className="max-w-2xl">
-            <p className="eyebrow rise rise-1 text-brick-light">Wadsworth, Ohio · Est. on Main Street</p>
-            <h1 className="rise rise-2 mt-5 font-display text-display-lg-mobile font-bold leading-[0.98] text-cream md:text-display-xl">
-              Breakfast &amp; lunch,
-              <span className="block text-brick-light">forged on Main Street.</span>
+      {/* ---------- HERO: type left, the storefront right, one struck match ---------- */}
+      <section id="hero" className="relative overflow-hidden bg-paper-2">
+        <div className="container-x grid gap-x-12 pt-28 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1.75fr_1fr] lg:items-end lg:pt-32">
+          <div className="pb-10 lg:pb-14">
+            <p className="stencil text-brick-light">339 Main St · Wadsworth, Ohio</p>
+            <h1 className="mt-5 font-display text-[clamp(3.1rem,13.2vw,5.5rem)] font-black leading-[0.86] text-ink lg:text-[clamp(3.75rem,5.7vw,7.25rem)]">
+              <span className="lg:block">Wadsworth </span>
+              <span className="lg:block">breakfast &amp; lunch, </span>
+              <span className="block text-flame">struck fresh </span>
+              <span className="lg:block">on Main Street.</span>
             </h1>
-            <p className="rise rise-3 mt-6 max-w-xl text-body-lg text-cream/85">{company.shortBlurb}</p>
-            <div className="rise rise-4 mt-9 flex flex-col gap-4 sm:flex-row">
-              <Button href="/menu">See the Menu</Button>
+            <Match lit className="mt-7 max-w-[46rem]" />
+            <p className="mt-7 max-w-xl text-body-lg text-ink-soft">
+              Family-run in the old match-factory end of town. Homemade gravy, hand-cut fries, fresh-ground
+              hash, and a lunch board where almost everything is $10.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Button href="/menu">See the menu</Button>
               <Button href={company.phoneHref} variant="ghost">
-                <Phone size={16} /> Call for Carry-Out
+                <Phone size={18} aria-hidden="true" /> Call for carry-out
               </Button>
             </div>
-            <div className="rise rise-5 mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-label-lg uppercase tracking-[0.16em] text-cream/75">
-              <span className="inline-flex items-center gap-2">
-                <Clock size={15} className="text-brick-light" /> Tue-Sat · 6am-2pm
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Star size={15} className="fill-brick-light text-brick-light" /> {ratingSummary.value}★ ·{' '}
-                {ratingSummary.count}+ reviews
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <MapPin size={15} className="text-brick-light" /> 339 Main St
-              </span>
-            </div>
           </div>
+
+          <figure className="relative -mx-5 self-stretch md:mx-0">
+            <img
+              src="/images/storefront-1000.webp"
+              srcSet="/images/storefront-640.webp 640w, /images/storefront-1000.webp 1000w"
+              sizes="(min-width: 1024px) 36vw, 100vw"
+              width={1000}
+              height={1177}
+              alt="The brick storefront of The Water Main Grille on Main Street in Wadsworth, Ohio"
+              fetchPriority="high"
+              decoding="async"
+              className="lights-up h-[62vw] max-h-[30rem] w-full object-cover object-[50%_62%] lg:absolute lg:inset-0 lg:h-full lg:max-h-none"
+            />
+            <figcaption className="stencil absolute bottom-0 left-0 bg-paper-2 px-4 py-2 !text-[13px] text-ink">
+              The south end, where the Ohio Blue Tip was made
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* ---------- MISSION ---------- */}
-      <section className="bg-paper py-24 md:py-28">
-        <div className="container-x">
-          <div className="grid items-center gap-14 lg:grid-cols-2">
-            <div className="reveal">
-              <p className="eyebrow">The Breakfast &amp; Lunch Mission</p>
-              <h2 className="mt-4 max-w-xl font-display text-headline-lg text-ink md:text-[44px]">
-                Crafting flavor in the old part of town.
-              </h2>
-              <span className="brick-rule mt-5 block w-[72px]" />
-              <p className="mt-6 max-w-xl text-body-lg text-ink-soft">
-                Start your day the right way. Located right on Main Street in Wadsworth&rsquo;s historic
-                south end, we serve up your favorites with a side of small-town charm, homemade gravy,
-                hand-cut fries, fresh-ground hash, and portions that mean it.
-              </p>
-              <p className="mt-4 max-w-xl text-body-lg text-ink-soft">
-                Whether you&rsquo;re grabbing a quick bite or settling in with friends, we&rsquo;ve got you
-                covered. {company.parking}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button href="/menu">
-                  Browse the Menu <ArrowRight size={16} />
-                </Button>
-                <Button href="/history" variant="outline">
-                  Our Blue Tip Story
-                </Button>
-              </div>
-            </div>
+      <ShiftRail />
 
-            {/* Framed photo with an offset brick frame for a custom, gallery feel */}
-            <div className="reveal relative mx-auto w-full max-w-md lg:mr-0">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-4 -right-4 hidden h-full w-full rounded-lg border-2 border-brick/45 sm:block"
-              />
+      {/* ---------- THE KITCHEN: statement left, photo right, ledger of three ---------- */}
+      <section className="bg-paper py-20 md:py-28">
+        <div className="container-x grid gap-x-16 gap-y-12 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <h2 className="reveal wipe font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold leading-[0.9] text-ink">
+              Homemade gravy. Hand-cut fries. Fresh-ground hash. Portions that mean it.
+            </h2>
+            <div className="reveal mt-8 grid max-w-2xl gap-5 text-body-lg text-ink-soft">
+              <p>
+                We&rsquo;re right on Main Street in Wadsworth&rsquo;s historic south end. Grab a quick bite at
+                the counter or settle in with friends. Breakfast is served all day and the coffee keeps
+                coming.
+              </p>
+              <p>{company.parking}</p>
+            </div>
+            <div className="reveal mt-9">
+              <Button href="/history" variant="ghost">
+                Why a grille cares about matches
+              </Button>
+            </div>
+          </div>
+
+          <figure className="reveal plate mx-auto w-full max-w-md self-start lg:mt-3">
+            <div className="ticks"><div className="overflow-hidden">
               <img
-                src="/images/chicken-waffles.webp"
+                src={sm('/images/chicken-waffles.webp')}
                 alt="Chicken and waffles with Mike's Hot Honey on the table at The Water Main Grille"
                 loading="lazy"
-                className="relative aspect-[4/5] w-full rounded-lg object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,0.75)]"
+                width={720}
+                height={960}
+                className="aspect-[4/5] w-full object-cover"
               />
-              <span className="absolute bottom-3 left-3 right-3 rounded bg-steel/85 px-4 py-2 text-center font-display text-[12px] uppercase tracking-[0.18em] text-cream backdrop-blur-sm">
-                Made fresh on Main Street
-              </span>
-            </div>
-          </div>
-
-          {/* Values — clean icon row instead of stacked boxes */}
-          <div className="reveal-group mt-20 grid gap-x-10 gap-y-12 border-t border-line pt-14 sm:grid-cols-3">
-            {featurePillars.map((p, i) => {
-              const Icon = pillarIcons[i]
-              return (
-                <div key={p.title}>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brick/12 text-brick">
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="mt-5 font-display text-headline-sm text-ink">{p.title}</h3>
-                  <p className="mt-2 text-body-md text-ink-soft">{p.blurb}</p>
-                </div>
-              )
-            })}
-          </div>
+            </div></div>
+            <figcaption className="stencil mt-4 !text-[13px] text-ink-soft">Chicken &amp; waffles, off the griddle</figcaption>
+          </figure>
         </div>
-      </section>
 
-      <MatchDivider bg="bg-paper" />
-
-      {/* ---------- SIGNATURE DISHES ---------- */}
-      <section className="bg-paper-2 py-24 md:py-28">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Off the Griddle"
-            title="A few of the regulars' favorites"
-            intro="Homemade breakfast served all day, and a lunch lineup where almost everything is just $10."
-          />
-          <div className="reveal-group mt-14 grid gap-7 md:grid-cols-3">
-            {signatures.map((s) => (
-              <article
-                key={s.name}
-                className="group overflow-hidden rounded-lg border border-line bg-card shadow-[0_18px_45px_-30px_rgba(34,27,21,0.55)]"
-              >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={s.img}
-                    alt={s.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-headline-sm text-ink">{s.name}</h3>
-                  <p className="mt-2 text-body-md text-ink-soft">{s.desc}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Button href="/menu">See the Full Menu</Button>
-          </div>
-        </div>
-      </section>
-
-      <MatchDivider bg="bg-paper-2" />
-
-      {/* ---------- HERITAGE TEASER (dark steel) ---------- */}
-      <section className="steel-panel brick-texture relative overflow-hidden py-24 md:py-28">
-        <img
-          src="/images/history/factory-floor-1.webp"
-          alt=""
-          aria-hidden="true"
-          className="parallax pointer-events-none absolute inset-x-0 top-0 h-[120%] w-full object-cover opacity-[0.10] mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-steel/40 via-transparent to-steel/70" />
-        <div className="container-x relative z-10">
-          <div className="grid items-center gap-14 lg:grid-cols-2">
-            <div className="reveal">
-              <p className="eyebrow text-brick-light">Wadsworth&rsquo;s Industrial Heartbeat</p>
-              <h2 className="mt-4 font-display text-headline-lg text-cream md:text-[44px]">
-                Built on the south end&rsquo;s grit.
-              </h2>
-              <span className="brick-rule mt-5 block w-[72px]" />
-              <p className="mt-6 max-w-xl text-body-lg text-cream-dim">
-                Our corner of Main Street sits in the shadow of the old Ohio Match Company, once the
-                largest match factory on earth, and the home of the famous Ohio Blue Tip that put
-                Wadsworth on the map. The brick, the smokestacks and the south-end work ethic are baked
-                into everything we cook.
-              </p>
-              <div className="mt-8">
-                <Button href="/history" variant="ghost">
-                  <Flame size={16} className="text-brick-light" /> Read the Blue Tip Story
-                </Button>
+        <div className="container-x mt-16 md:mt-24">
+          <dl className="reveal-group border-t border-line">
+            {featurePillars.map((p) => (
+              <div key={p.title} className="grid gap-x-10 gap-y-2 border-b border-line py-6 md:grid-cols-[1fr_2fr] md:py-8">
+                <dt className="font-display text-[30px] font-extrabold uppercase leading-none text-ink md:text-[38px]">
+                  {p.title}
+                </dt>
+                <dd className="max-w-2xl text-body-lg text-ink-soft">{p.blurb}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-            {/* Even vertical timeline (rail + dots); year sits above each title so
-                the differing label widths never knock the text out of alignment. */}
-            <ol className="reveal-group rounded-lg border border-line-dark bg-steel-2/60 p-8 md:p-10">
-              {historyTimeline.slice(0, 3).map((t, i, arr) => (
-                <li key={t.year} className="relative flex gap-5 pb-8 last:pb-0">
-                  <div className="relative flex w-4 shrink-0 justify-center">
-                    <span className="z-10 mt-1.5 h-4 w-4 rounded-full border-2 border-brick bg-steel" />
-                    {i < arr.length - 1 && (
-                      <span
-                        className="absolute top-1.5 bottom-0 left-1/2 w-px -translate-x-1/2 bg-line-dark"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <div className="-mt-0.5">
-                    <span className="font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-brick-light">
-                      {t.year}
+      {/* ---------- THE BOARD: printed on matchbox card ---------- */}
+      <section className="on-card">
+        <div className="striker" aria-hidden="true" />
+        <div className="container-x grid gap-x-16 gap-y-14 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="stencil text-brick-dark">Signature breakfast combos</p>
+            <h2 className="reveal wipe mt-3 font-stencil text-[clamp(3.25rem,10vw,8rem)] font-black uppercase leading-[0.84]">
+              {perfectMatches.title}
+            </h2>
+            <ul className="reveal-group mt-10">
+              {perfectMatches.items.map((it) => (
+                <li key={it.name} className="border-t-2 border-paper-2 py-5">
+                  <div className="flex items-baseline gap-3">
+                    <h3 className="font-display text-[28px] font-extrabold leading-none md:text-[36px]">{it.name}</h3>
+                    <span className="leader" />
+                    <span className="font-stencil text-[30px] font-black leading-none text-brick-dark md:text-[38px]">
+                      {it.price}
                     </span>
-                    <h3 className="mt-1 font-display text-headline-sm text-cream">{t.title}</h3>
-                    <p className="mt-1.5 text-body-md text-cream-dim">{t.body}</p>
                   </div>
+                  <p className="mt-2 max-w-xl text-body-md text-paper-3">{it.desc}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
+          </div>
+
+          <div className="lg:pt-24">
+            <div className="reveal border-2 border-paper-2 p-6 md:p-8">
+              <p className="font-stencil text-[88px] font-black leading-[0.8] text-brick-dark md:text-[120px]">$10</p>
+              <h3 className="mt-4 font-display text-[30px] font-extrabold leading-none md:text-[36px]">
+                Almost the whole lunch board
+              </h3>
+              <p className="mt-3 text-body-md text-paper-3">
+                With your pick of pub fries, fresh-cut fries, onion rings, cole slaw or cottage cheese. Lunch
+                runs 11am to 2pm.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {lunchBoard.map((g) => (
+                  <li key={g.title} className="stencil border border-paper-2 px-3 py-1.5 !text-[13px]">
+                    {g.title}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="reveal mt-8">
+              <Button href="/menu" variant="soot">
+                Read the full menu
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- GALLERY STRIP ---------- */}
-      <section className="bg-paper py-24 md:py-28">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Straight From the Kitchen"
-            title="Plates worth the drive"
-            intro="Generous portions, honest prices, and the kind of food locals swear by."
-          />
+      {/* ---------- PLATES: a rail of photos, scrolls sideways ---------- */}
+      <section className="bg-paper-2 py-20 md:py-28">
+        <div className="container-x flex flex-wrap items-end justify-between gap-6">
+          <h2 className="reveal wipe font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold leading-[0.9] text-ink">
+            Plates worth the drive
+          </h2>
+          <p className="stencil text-ink-soft">{gallery.length} from the kitchen · scroll sideways</p>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3 lg:grid-cols-4">
-          {gallery.slice(0, 8).map((g) => (
-            <div key={g.src} className="group relative aspect-square overflow-hidden rounded">
-              <img
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-            </div>
+        <div
+          className="rail mt-10 gap-4 px-5 pb-5 md:px-[max(56px,calc((100vw-84rem)/2+56px))]"
+          role="region"
+          aria-label="Photos of plates from the kitchen"
+          tabIndex={0}
+        >
+          {gallery.map((g, i) => (
+            <figure key={g.src} className={`plate w-[72vw] max-w-[22rem] ${i % 2 ? 'md:mt-10' : ''}`}>
+              <div className="overflow-hidden">
+                <img
+                  src={sm(g.src)}
+                  alt={g.alt}
+                  loading="lazy"
+                  width={720}
+                  height={960}
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-[15px] leading-snug text-ink-soft">{g.alt}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
-      <MatchDivider bg="bg-paper" />
-
-      {/* ---------- REVIEWS ---------- */}
-      <section className="bg-paper-2 py-24 md:py-28">
-        <div className="container-x">
-          {/* As Featured In, Akron Beacon Journal */}
-          <div className="reveal mx-auto mb-16 max-w-2xl text-center">
-            <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.22em] text-brick-light">
-              <Newspaper size={15} /> As Featured In
+      {/* ---------- HERITAGE: the production line ---------- */}
+      <section className="relative overflow-hidden bg-paper py-20 md:py-28">
+        <img
+          src="/images/history/factory-floor-1.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="parallax pointer-events-none absolute inset-x-0 top-0 h-[120%] w-full object-cover opacity-[0.09] mix-blend-luminosity"
+        />
+        <div className="container-x relative grid gap-x-16 gap-y-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <h2 className="reveal wipe font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold leading-[0.9] text-ink">
+            Built on the south end&rsquo;s grit.
+          </h2>
+          <div className="reveal">
+            <p className="text-body-lg text-ink-soft">
+              Our corner of Main Street sits in the shadow of the old Ohio Match Company, once the largest
+              match factory on earth and the home of the Ohio Blue Tip.
             </p>
-            <p className="mt-4 font-display text-headline-md text-ink">Akron Beacon Journal</p>
-            <p className="mt-3 text-body-lg italic text-ink-soft">
-              &ldquo;The Water Main Grille is a friendly diner in Wadsworth.&rdquo;
-            </p>
-            <p className="mt-2 text-[12px] uppercase tracking-[0.16em] text-ink-faint">May 7, 2025</p>
-            <a
-              href="https://www.beaconjournal.com/story/entertainment/dining/2025/05/07/the-water-main-grille-is-a-friendly-diner-in-wadsworth/83461076007/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-brick-light transition-colors hover:text-brick"
-            >
-              Read the article <ArrowRight size={14} />
-            </a>
+            <Link href="/history" className="strike-link mt-4 font-display text-[22px] font-extrabold uppercase tracking-[0.06em] text-ink">
+              Read the Blue Tip story
+            </Link>
           </div>
+        </div>
+        <ProductionLine className="relative mt-14" />
+      </section>
 
-          <div className="brick-rule mx-auto mb-14 block w-[72px]" />
+      {/* ---------- WORD OF MOUTH: one loud quote, five quiet ones ---------- */}
+      <section className="border-t border-line bg-paper-2 py-20 md:py-28">
+        <div className="container-x grid gap-x-16 gap-y-12 lg:grid-cols-[auto_1fr]">
+          <div className="reveal">
+            <p className="font-display text-[clamp(7rem,22vw,15rem)] font-black leading-[0.76] text-ink">
+              {ratingSummary.value}
+            </p>
+            <p className="stencil mt-5 max-w-[14rem] text-ink-soft">
+              Stars across {ratingSummary.count}+ Google reviews
+            </p>
+          </div>
+          <div>
+            <h2 className="sr-only">What Wadsworth says</h2>
+            <figure className="reveal">
+              <blockquote className="font-display text-[clamp(2rem,4.6vw,3.9rem)] font-extrabold uppercase leading-[0.96] text-ink">
+                &ldquo;{lead.quote}&rdquo;
+              </blockquote>
+              <figcaption className="stencil mt-5 text-brick-light">{lead.name}, Google review</figcaption>
+            </figure>
+          </div>
+        </div>
 
-          <SectionHeading
-            eyebrow={`${ratingSummary.value}★ · ${ratingSummary.count}+ Google Reviews`}
-            title="Wadsworth keeps coming back"
-          />
-          <div className="reveal-group mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.slice(0, 6).map((r) => (
-              <figure key={r.name} className="rounded-lg border border-line bg-card p-7">
-                <div className="flex gap-0.5 text-brick">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={16} className="fill-brick text-brick" />
-                  ))}
-                </div>
-                <blockquote className="mt-4 text-body-md text-ink-soft">&ldquo;{r.quote}&rdquo;</blockquote>
-                <figcaption className="mt-4 font-display text-sm uppercase tracking-[0.14em] text-brick-light">
-                  {r.name}
+        <div className="container-x mt-14">
+          <ul className="reveal-group grid gap-x-12 border-t border-line md:grid-cols-2">
+            {rest.map((r) => (
+              <li key={r.name} className="border-b border-line py-6">
+                <figure>
+                  <blockquote className="text-body-lg text-ink-soft">&ldquo;{r.quote}&rdquo;</blockquote>
+                  <figcaption className="stencil mt-3 !text-[13px] text-ink">{r.name}</figcaption>
+                </figure>
+              </li>
+            ))}
+            <li className="border-b border-line py-6">
+              <figure>
+                <blockquote className="text-body-lg italic text-ink-soft">
+                  &ldquo;The Water Main Grille is a friendly diner in Wadsworth.&rdquo;
+                </blockquote>
+                <figcaption className="stencil mt-3 !text-[13px] text-ink">
+                  Akron Beacon Journal, May 7, 2025.{' '}
+                  <a
+                    href="https://www.beaconjournal.com/story/entertainment/dining/2025/05/07/the-water-main-grille-is-a-friendly-diner-in-wadsworth/83461076007/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-1.5 text-brick-light underline underline-offset-4 hover:text-flame"
+                  >
+                    Read the article
+                  </a>
                 </figcaption>
               </figure>
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Button href={company.social.facebook} variant="outline" external>
-              See More on Facebook
-            </Button>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* ---------- CTA BAND ---------- */}
-      <section className="bg-brick">
-        <div className="container-x flex flex-col items-center justify-between gap-8 py-14 text-center md:flex-row md:text-left">
-          <div className="flex items-center gap-6">
-            <Logo onDark className="hidden h-20 shrink-0 sm:block" />
-            <div>
-              <h2 className="font-display text-headline-md text-on-brick">Hungry for the heritage?</h2>
-              <p className="mt-2 max-w-xl text-body-md text-on-brick/85">
-                Skip the wait, call ahead for carry-out or curbside, and we&rsquo;ll have it ready when you are.
-              </p>
-            </div>
-          </div>
-          <a
-            href={company.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded bg-cream px-8 py-4 font-body text-[14px] font-semibold uppercase tracking-[0.14em] text-steel transition-colors hover:bg-cream-dim"
-          >
-            <Phone size={18} /> {company.phone}
-          </a>
-        </div>
-      </section>
+      <CallBand title="Skip the wait.">
+        Call ahead for carry-out or curbside and we&rsquo;ll have it ready when you pull up.
+      </CallBand>
     </>
   )
 }
