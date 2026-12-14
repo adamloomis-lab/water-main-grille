@@ -127,6 +127,19 @@
 @layer base {
   html {
     scroll-padding-top: 6rem;
+    /* nothing may push the page sideways on a phone */
+    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* grid and flex children may shrink below their longest word */
+  main :where(.grid, .flex) > * {
+    min-width: 0;
+  }
+  h1, h2, h3 {
+    overflow-wrap: break-word;
   }
   body {
     background-color: var(--color-paper);
@@ -136,6 +149,7 @@
     line-height: 1.6;
     font-weight: 400;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -247,7 +261,8 @@
     justify-content: center;
     gap: 0.6rem;
     min-height: 52px;
-    padding: 0 2.6rem 0 1.5rem;
+    max-width: 100%;
+    padding: 0.7rem 2.6rem 0.7rem 1.5rem;
     overflow: hidden;
     border-radius: 2px;
     background-color: var(--bar);
@@ -257,8 +272,8 @@
     font-size: 18px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    line-height: 1;
-    white-space: nowrap;
+    line-height: 1.1;
+    text-wrap: balance;
     transition: color 0.25s var(--ease-strike), translate 0.15s var(--ease-strike);
   }
   .btn::before {
@@ -371,14 +386,12 @@
   .rail {
     display: flex;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--spacing-margin-mobile);
+    overscroll-behavior-x: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-brick) transparent;
     -webkit-overflow-scrolling: touch;
   }
   .rail > * {
-    scroll-snap-align: start;
     flex: 0 0 auto;
   }
 
@@ -651,4 +664,10 @@
       linear-gradient(180deg, rgba(17, 14, 12, 0.6) 0%, rgba(17, 14, 12, 0) 24%, rgba(17, 14, 12, 0) 62%, rgba(17, 14, 12, 0.7) 100%),
       linear-gradient(90deg, rgba(17, 14, 12, 0.93) 0%, rgba(17, 14, 12, 0.82) 32%, rgba(17, 14, 12, 0.35) 60%, rgba(17, 14, 12, 0.05) 82%);
   }
+}
+
+/* Phones and tablets: no scroll-linked movement. Touch scrolling reports its
+   position late, so anything tied to it visibly jitters. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .parallax { translate: none !important; }
 }

@@ -9,6 +9,8 @@ export function useParallax(deps: string) {
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    // Desktop only: touch scrolling reports late, so scroll-linked motion jitters on phones.
+    if (window.matchMedia?.('(max-width: 1023px), (pointer: coarse)').matches) return
 
     const els = Array.from(document.querySelectorAll<HTMLElement>('.parallax'))
     if (els.length === 0) return

@@ -118,9 +118,9 @@ export default function Footer() {
           <span>
             © {year} {company.name}. All rights reserved.
           </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-0">
             {policies.map((p) => (
-              <Link key={p.href} href={p.href} className="py-1 underline-offset-4 hover:text-ink hover:underline">
+              <Link key={p.href} href={p.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">
                 {p.label}
               </Link>
             ))}
@@ -131,7 +131,7 @@ export default function Footer() {
               href="https://adamloomismarketing.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="py-1 text-ink-soft underline underline-offset-4 hover:text-ink"
+              className="inline-flex min-h-11 items-center text-ink-soft underline underline-offset-4 hover:text-ink"
             >
               Adam Loomis Marketing
             </a>

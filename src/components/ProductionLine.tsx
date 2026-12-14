@@ -1,18 +1,19 @@
 import { historyTimeline } from '../data/site'
 
 // The Blue Tip story as a production line: five stations on one conveyor,
-// each marked by a match head. A sideways rail on phones, one row on desktop.
+// each marked by a match head. Stacked on phones, a sideways rail on tablets,
+// one row on desktop.
 export default function ProductionLine({ className = '' }: { readonly className?: string }) {
   return (
     <div
-      className={`rail gap-0 px-5 pb-4 md:px-[max(56px,calc((100vw-84rem)/2+56px))] xl:overflow-visible ${className}`}
+      className={`px-5 pb-4 md:flex md:overflow-x-auto md:overscroll-x-contain md:px-[max(56px,calc((100vw-84rem)/2+56px))] xl:overflow-visible ${className}`}
       role="region"
       aria-label="Ohio Match Company timeline"
       tabIndex={0}
     >
-      <ol className="reveal-group flex xl:grid xl:w-full xl:grid-cols-5">
+      <ol className="reveal-group grid gap-y-10 md:flex md:gap-y-0 xl:grid xl:w-full xl:grid-cols-5">
         {historyTimeline.map((t, i) => (
-          <li key={t.year} className="relative w-[78vw] max-w-[20rem] shrink-0 pr-8 xl:w-auto xl:max-w-none">
+          <li key={t.year} className="relative md:w-[20rem] md:shrink-0 md:pr-8 xl:w-auto">
             {/* conveyor + station */}
             <div className="relative h-5" aria-hidden="true">
               <span className="absolute inset-x-0 top-[9px] h-[2px] bg-line" />

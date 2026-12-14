@@ -187,7 +187,7 @@ export default function Home() {
           <h2 className="reveal wipe font-display text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold leading-[0.9] text-ink">
             Plates worth the drive
           </h2>
-          <p className="stencil text-ink-soft">{gallery.length} from the kitchen · scroll sideways</p>
+          <p className="stencil text-ink-soft">{gallery.length} from the kitchen · swipe sideways</p>
         </div>
         <div
           className="rail mt-10 gap-4 px-5 pb-5 md:px-[max(56px,calc((100vw-84rem)/2+56px))]"
