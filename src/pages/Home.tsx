@@ -25,47 +25,55 @@ export default function Home() {
 
   return (
     <>
-      {/* ---------- HERO: type left, the storefront right, one struck match ---------- */}
-      <section id="hero" className="relative overflow-hidden bg-paper-2">
-        <div className="container-x grid gap-x-12 pt-28 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1.75fr_1fr] lg:items-end lg:pt-32">
-          <div className="pb-10 lg:pb-14">
-            <p className="stencil text-brick-light">339 Main St · Wadsworth, Ohio</p>
-            <h1 className="mt-5 font-display text-[clamp(3.1rem,13.2vw,5.5rem)] font-black leading-[0.86] text-ink lg:text-[clamp(3.75rem,5.7vw,7.25rem)]">
+      {/* ---------- HERO: the whole storefront, edge to edge, type struck over it ---------- */}
+      <section id="hero" className="hero relative isolate overflow-hidden bg-paper-2">
+        <picture>
+          <source
+            media="(min-aspect-ratio: 1/1)"
+            srcSet="/images/hero-wide-1280.webp 1280w, /images/hero-wide-1920.webp 1920w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/hero-tall-829.webp"
+            srcSet="/images/hero-tall-680.webp 680w, /images/hero-tall-829.webp 829w"
+            sizes="(max-width: 480px) 85vw, 100vw"
+            width={829}
+            height={1210}
+            alt="The brick storefront of The Water Main Grille on Main Street in Wadsworth, Ohio, with red chairs and flower planters out front"
+            fetchPriority="high"
+            decoding="async"
+            className="hero-photo lights-up absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+        </picture>
+        <div className="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
+
+        <div className="container-x flex min-h-[calc(100svh-3.5rem)] flex-col justify-end pb-9 pt-56 lg:min-h-[calc(100svh-7.5rem)] lg:pb-16 lg:pt-44">
+          <div className="max-w-[58rem]">
+            <p className="stencil text-flame">339 Main St · Wadsworth, Ohio</p>
+            <h1 className="mt-5 font-display text-[clamp(3.1rem,13.2vw,5.5rem)] font-black leading-[0.86] text-ink lg:text-[clamp(4.25rem,6.6vw,6.9rem)]">
               <span className="lg:block">Wadsworth </span>
               <span className="lg:block">breakfast &amp; lunch, </span>
               <span className="block text-flame">struck fresh </span>
               <span className="lg:block">on Main Street.</span>
             </h1>
             <Match lit className="mt-7 max-w-[46rem]" />
-            <p className="mt-7 max-w-xl text-body-lg text-ink-soft">
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.5] text-ink md:text-body-lg lg:mt-7">
               Family-run in the old match-factory end of town. Homemade gravy, hand-cut fries, fresh-ground
               hash, and a lunch board where almost everything is $10.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button href="/menu">See the menu</Button>
-              <Button href={company.phoneHref} variant="ghost">
-                <Phone size={18} aria-hidden="true" /> Call for carry-out
-              </Button>
+              <span className="hidden sm:contents">
+                <Button href={company.phoneHref} variant="ghost">
+                  <Phone size={18} aria-hidden="true" /> Call for carry-out
+                </Button>
+              </span>
             </div>
           </div>
-
-          <figure className="relative -mx-5 self-stretch md:mx-0">
-            <img
-              src="/images/storefront-1000.webp"
-              srcSet="/images/storefront-640.webp 640w, /images/storefront-1000.webp 1000w"
-              sizes="(min-width: 1024px) 36vw, 100vw"
-              width={1000}
-              height={1177}
-              alt="The brick storefront of The Water Main Grille on Main Street in Wadsworth, Ohio"
-              fetchPriority="high"
-              decoding="async"
-              className="lights-up h-[62vw] max-h-[30rem] w-full object-cover object-[50%_62%] lg:absolute lg:inset-0 lg:h-full lg:max-h-none"
-            />
-            <figcaption className="stencil absolute bottom-0 left-0 bg-paper-2 px-4 py-2 !text-[13px] text-ink">
-              The south end, where the Ohio Blue Tip was made
-            </figcaption>
-          </figure>
         </div>
+        <p className="stencil absolute bottom-0 right-0 hidden bg-paper-2 px-4 py-2 !text-[13px] text-ink lg:block">
+          The south end, where the Ohio Blue Tip was made
+        </p>
       </section>
 
       <ShiftRail />
